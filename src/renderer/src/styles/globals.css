@@ -1,0 +1,348 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-chrome: var(--surface-chrome);
+  --color-canvas: var(--surface-canvas);
+  --color-surface: var(--surface-elevated);
+  --color-panel: var(--surface-panel);
+  --color-drawer: var(--surface-drawer);
+  --color-subtle: var(--surface-subtle);
+  --color-hover: var(--surface-hover);
+  --color-active: var(--surface-active);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-accent-brand: #5e6ad2;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+/* Light Mode (Linear Light Aesthetic) */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #17181c;
+  --card: #ffffff;
+  --card-foreground: #17181c;
+  --popover: #ffffff;
+  --popover-foreground: #17181c;
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(15, 23, 42, 0.045);
+  --secondary-foreground: #17181c;
+  --muted: rgba(15, 23, 42, 0.04);
+  --muted-foreground: #5c606a;
+  --accent: rgba(15, 23, 42, 0.055);
+  --accent-foreground: #17181c;
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(15, 23, 42, 0.09);
+  --input: rgba(15, 23, 42, 0.12);
+  --ring: #5e6ad2;
+  --radius: 6px;
+
+  --surface-chrome: #f4f5f7;
+  --surface-canvas: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-panel: #f7f8fa;
+  --surface-drawer: #fafbfc;
+  --surface-subtle: rgba(15, 23, 42, 0.038);
+  --surface-hover: rgba(15, 23, 42, 0.048);
+  --surface-active: rgba(15, 23, 42, 0.08);
+  --hairline: rgba(15, 23, 42, 0.08);
+  --hairline-strong: rgba(15, 23, 42, 0.14);
+  --text-primary: #17181c;
+  --text-secondary: #5c606a;
+  --text-muted: #8a8f98;
+  --scrollbar-thumb: rgba(15, 23, 42, 0.14);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.26);
+  --code-bg: rgba(15, 23, 42, 0.05);
+  --code-text: #2c303a;
+  --link-color: #4f5bd5;
+  --priority-urgent: #e5484d;
+  --priority-high: #f76b15;
+  --status-in-progress: #f5a623;
+  --status-done: #5e6ad2;
+}
+
+/* Dark Mode (Linear Dark Aesthetic — Default) */
+.dark {
+  color-scheme: dark;
+  --background: #121316;
+  --foreground: #eeeef0;
+  --card: #1a1b1f;
+  --card-foreground: #eeeef0;
+  --popover: #1a1b1f;
+  --popover-foreground: #eeeef0;
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(255, 255, 255, 0.05);
+  --secondary-foreground: #eeeef0;
+  --muted: rgba(255, 255, 255, 0.04);
+  --muted-foreground: #8a8f98;
+  --accent: rgba(255, 255, 255, 0.06);
+  --accent-foreground: #eeeef0;
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.07);
+  --input: rgba(255, 255, 255, 0.09);
+  --ring: #5e6ad2;
+  --radius: 6px;
+
+  --surface-chrome: #0d0e11;
+  --surface-canvas: #121316;
+  --surface-elevated: #1a1b1f;
+  --surface-panel: #191a1f;
+  --surface-drawer: #16171b;
+  --surface-subtle: rgba(255, 255, 255, 0.038);
+  --surface-hover: rgba(255, 255, 255, 0.05);
+  --surface-active: rgba(255, 255, 255, 0.085);
+  --hairline: rgba(255, 255, 255, 0.07);
+  --hairline-strong: rgba(255, 255, 255, 0.13);
+  --text-primary: #eeeef0;
+  --text-secondary: #8a8f98;
+  --text-muted: #5c606a;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.1);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.18);
+  --code-bg: rgba(255, 255, 255, 0.06);
+  --code-text: #d4d7df;
+  --link-color: #818cf8;
+  --priority-urgent: #e5484d;
+  --priority-high: #f76b15;
+  --status-in-progress: #f5a623;
+  --status-done: #5e6ad2;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  .ProseMirror {
+    user-select: text;
+  }
+
+  option {
+    background-color: var(--surface-elevated);
+    color: var(--text-primary);
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Electron frameless window drag regions */
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Ultra-thin Linear-style scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Tiptap ProseMirror Linear Editor Styling */
+.trace-editor .ProseMirror {
+  outline: none;
+  min-height: 160px;
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.trace-editor .ProseMirror > * + * {
+  margin-top: 0.55em;
+}
+
+.trace-editor .ProseMirror h1 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-top: 1em;
+}
+
+.trace-editor .ProseMirror h2 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+  margin-top: 0.9em;
+}
+
+.trace-editor .ProseMirror h3 {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin-top: 0.8em;
+}
+
+.trace-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--text-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+.trace-editor .ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+}
+
+.trace-editor .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+}
+
+.trace-editor .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.trace-editor .ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.trace-editor .ProseMirror ul[data-type="taskList"] li > label {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  user-select: none;
+}
+
+.trace-editor .ProseMirror ul[data-type="taskList"] li > label input[type="checkbox"] {
+  accent-color: #5e6ad2;
+  cursor: pointer;
+}
+
+.trace-editor .ProseMirror ul[data-type="taskList"] li > div {
+  flex: 1 1 auto;
+}
+
+.trace-editor .ProseMirror blockquote {
+  border-left: 2px solid var(--hairline-strong);
+  padding-left: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.trace-editor .ProseMirror code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  color: var(--code-text);
+}
+
+.trace-editor .ProseMirror pre {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--surface-chrome);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+
+.trace-editor .ProseMirror pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--code-text);
+}
+
+.trace-editor .ProseMirror a {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.trace-editor .ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--hairline);
+  margin: 0.9rem 0;
+}
+
+.trace-editor .ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  margin: 0.5rem 0;
+}
